@@ -274,6 +274,15 @@ extern "C" int __wrap_main(int argc, char **argv) {
         if (force)
             if (FILE *m = std::fopen(marker.c_str(), "w")) { std::fputs("audio defaults applied\n", m); std::fclose(m); }
     }
+    // Cache: inis made before 2026-11-30 carry the Dreamcast's 1 MB, which runs out during a match
+    // (appError "Create ... failed"). Forced once (marker file).
+    {
+        const std::string marker = g_data + "/.cache-defaults-1";
+        if (!std::filesystem::exists(marker, ec)) {
+            ini_default(g_data + "/System/UnrealTournament.ini", "Engine.GameEngine", "CacheSizeMegs", "32", true);
+            if (FILE *m = std::fopen(marker.c_str(), "w")) { std::fputs("cache defaults applied\n", m); std::fclose(m); }
+        }
+    }
     if (ec) std::fprintf(stderr, "[ps5-launch] ERROR: cannot list /app0/UnrealTournament/System: %s\n", ec.message().c_str());
     std::fprintf(stderr, "[ps5-launch] support files copied to %s/System: %d new, %d failed\n", g_data.c_str(), g_copied, g_copy_failed);
     for (const char *f : {"Default.ini", "UnrealTournament.ini"})

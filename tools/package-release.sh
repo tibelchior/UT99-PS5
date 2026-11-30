@@ -2,7 +2,7 @@
 # Packs the built title into dist/UT99-PS5-v<version>.zip: the title only, with none of the game's files.
 #   tools/package-release.sh 1.0.0
 # Run ./build.sh title and ./build.sh package first. The zip holds one folder, PPSA99781:
-#   eboot.bin, sce_sys/, sce_module/, port/System/UnrealTournament.ini
+#   eboot.bin, sce_sys/, sce_module/, licenses/, port/System/UnrealTournament.ini
 # The player adds the game's folders (System, Maps, Textures, Sounds, Music) and the two menu packages; see README.md.
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")/.." && pwd)
@@ -15,7 +15,8 @@ STAGE=$(mktemp -d)
 trap 'rm -rf "$STAGE"' EXIT
 mkdir -p "$STAGE/$TITLE_ID/port/System" "$STAGE/$TITLE_ID/UnrealTournament"
 cp "$SRC/eboot.bin" "$STAGE/$TITLE_ID/"
-cp -R "$SRC/sce_sys" "$SRC/sce_module" "$STAGE/$TITLE_ID/"
+[ -f "$SRC/licenses/libxmp-lite.txt" ] || { echo "error: no licence notice: run ./build.sh package first" >&2; exit 1; }
+cp -R "$SRC/sce_sys" "$SRC/sce_module" "$SRC/licenses" "$STAGE/$TITLE_ID/"
 cp "$SRC/port/System/UnrealTournament.ini" "$STAGE/$TITLE_ID/port/System/"
 # The two patched menu packages ship with the title; the player adds the game's own files on top of them.
 PATCHES=${UT99_PATCHES:-$HERE/../../pc-source/UT99/UT99-Android/app/src/main/assets/ut99_patches/System}

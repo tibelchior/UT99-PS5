@@ -48,7 +48,7 @@ LAUNCH=$B/UnrealTournament/CMakeFiles/UnrealTournament.dir/Src/Launch.cpp.o
     --version-script "$native/app-symbols.map" --version-script "$W/compat-local.map" --exclude-libs=ALL \
     -e _start -o "$W/llvm-pie.elf" \
     "$W/app_crt.o" "$W/_setjmp.o" "$W/ps5_title_compat.o" "$W/ps5_present.o" "$W/ps5_launch.o" "$W/ps5_io.o" "$W/ps5_keyboard.o" "$W/ps5_link_compat.o" \
-    "$LAUNCH" --whole-archive "${PKGS[@]}" --no-whole-archive "$OUT/sdl2/libSDL2.a" \
+    "$LAUNCH" --whole-archive "${PKGS[@]}" --no-whole-archive "$B"/libxmp-lite/libxmp-lite.a "$OUT/sdl2/libSDL2.a" \
     "$W/stubs/libSceAgc.so" "$W/stubs/libSceAgcDriver.so" \
     "${radv_link_inputs[@]}" \
     --as-needed "$SDK"/target/lib/*.so > "$OUT/logs/link-title.log" 2>&1 ||

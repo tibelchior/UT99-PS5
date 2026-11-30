@@ -22,6 +22,7 @@ That only covers what the author wrote. Everything below belongs to its owners a
 | The Vulkan driver | RADV from [PS5_Mesa](https://github.com/mihawk-99/PS5_Mesa), linked by [PS5_Vulkan](https://github.com/mihawk-99/PS5_Vulkan) | MIT (Mesa); the stack's tools GPL-3.0 |
 | The platform layer and SDK | [PS5_PayloadSDK](https://github.com/mihawk-99/PS5_PayloadSDK) | GPL-3.0 |
 | SDL2 2.28.5 | libsdl.org | zlib |
+| libxmp-lite 4.7.4 (module music player) | [libxmp](https://github.com/libxmp/libxmp) | MIT; a built title carries its notice in `licenses/libxmp-lite.txt` |
 | Game data (`System`, `Maps`, `Textures`, `Sounds`, `Music`) | Epic Games, who released Unreal Tournament for free | Never part of this repository or a release; each player adds their own copy |
 
 ## The release zip

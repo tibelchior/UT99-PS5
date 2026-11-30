@@ -9,6 +9,11 @@ s = re.sub(r"^(GameRenderDevice|WindowedRenderDevice|RenderDevice)=.*$", lambda 
 s = re.sub(r"^AudioDevice=.*$", "AudioDevice=Audio.GenericAudioSubsystem", s, flags=re.M)
 for ext, folder in (("u", "System"), ("unr", "Maps"), ("utx", "Textures"), ("uax", "Sounds"), ("umx", "Music")):
     s = s.replace(f"Paths=../{folder}/*.{ext}", f"Paths={game}/{folder}/*.{ext}")
+# The source ini is the Dreamcast's: its 1 MB cache (lighting maps) is too small here and ends a match with
+# "Create ... failed". The engine's editor section keeps its own CacheSizeMegs.
+s, n = re.subn(r"(^\[Engine\.GameEngine\]\nCacheSizeMegs=)\d+$", r"\g<1>32", s, flags=re.M)
+if n != 1:
+    sys.exit("make_ini: [Engine.GameEngine] CacheSizeMegs not found")
 # The menu's look and feel and UI scale live in the ini (the Android app seeds them the same way); without them the
 # UWindow root window gets an empty class name and every menu item draws as "Accessed None".
 s = s.rstrip("\n") + """

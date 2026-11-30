@@ -1,3 +1,27 @@
+diff --git a/third_party/ut99dc/Source/Audio/CMakeLists.txt b/third_party/ut99dc/Source/Audio/CMakeLists.txt
+index d61c983..8390591 100644
+--- a/third_party/ut99dc/Source/Audio/CMakeLists.txt
++++ b/third_party/ut99dc/Source/Audio/CMakeLists.txt
+@@ -34,5 +34,19 @@ if(ANDROID)
+   # UT99_ANDROID_UMX_LIBXMP_V4_END
+ endif()
+ 
++# Module music (.umx): libxmp-lite (MIT, see its README) plays the IT, S3M and XM tracks the game ships.
++set(XMP_LITE_DIR ${CMAKE_SOURCE_DIR}/../Thirdparty/libxmp-lite)
++if(NOT ANDROID AND EXISTS ${XMP_LITE_DIR}/CMakeLists.txt)
++  enable_language(C)
++  set(BUILD_SHARED OFF CACHE BOOL "" FORCE)
++  set(_unreal_build_static ${BUILD_STATIC})
++  set(BUILD_STATIC ON)   # libxmp uses the same option name
++  add_subdirectory(${XMP_LITE_DIR} ${CMAKE_BINARY_DIR}/libxmp-lite EXCLUDE_FROM_ALL)
++  set(BUILD_STATIC ${_unreal_build_static})
++  target_include_directories(${PROJECT_NAME} PRIVATE ${XMP_LITE_DIR}/include/libxmp-lite)
++  target_link_libraries(${PROJECT_NAME} xmp_lite_static)
++  target_compile_definitions(${PROJECT_NAME} PRIVATE GENERIC_AUDIO_DIRECT_LIBXMP=1 LIBXMP_STATIC)
++endif()
++
+ target_compile_definitions(${PROJECT_NAME} PRIVATE AUDIO_EXPORTS UPACKAGE_NAME=${PROJECT_NAME})
+ 
 diff --git a/third_party/ut99dc/Source/Audio/Src/AudioCoreLinux.cpp b/third_party/ut99dc/Source/Audio/Src/AudioCoreLinux.cpp
 index 3ecf965..612bacc 100644
 --- a/third_party/ut99dc/Source/Audio/Src/AudioCoreLinux.cpp

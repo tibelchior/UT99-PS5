@@ -31,6 +31,9 @@ case $STEP in
         # The fork's patched menu packages (UMenu/UTMenu) replace the CD's.
         cp "$HERE/../../pc-source/UT99/UT99-Android/app/src/main/assets/ut99_patches/System/"*.u "$OUT/UnrealTournament/System/"
         python3 "$HERE/tools/make_ini.py" "$HERE/../../$UT99_SRC_REL/Config/System/DCUtil.ini" /app0/UnrealTournament "$OUT/port/System/UnrealTournament.ini"
+        # The music player linked into eboot.bin is MIT licensed: its notice travels with the title.
+        mkdir -p "$OUT/licenses"
+        cp -f "$SRC/Thirdparty/libxmp-lite/README" "$OUT/licenses/libxmp-lite.txt"
         echo "Done: $OUT  ->  copy to /data/homebrew/$TITLE_ID on the console" ;;
     *) die "unknown step '$STEP' (sources, sdl2, compile, title, package)" ;;
 esac
